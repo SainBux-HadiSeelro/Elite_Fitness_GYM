@@ -134,7 +134,8 @@ export async function executeAgentOrchestrator(
     // Detect weight if provided, else default to 75kg
     const weightKg = parseWeightKg(q);
     const tdee = Math.round(weightKg * 33);
-    const goal = q.includes('fat loss') || q.includes('cut') ? 'fat_loss' : 'muscle_gain';
+    const wantsFatLoss = /\b(fat|weight)[\s-]loss\b|\bcut(ting)?\b|\blose\s+(fat|weight)\b/.test(q);
+    const goal = wantsFatLoss ? 'fat_loss' : q.includes('strength') ? 'strength' : 'muscle_gain';
 
     const plan = formulateNutritionPlanTool({ weightKg, tdee, goal });
     toolPayload = plan;
