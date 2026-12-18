@@ -125,6 +125,7 @@ export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ initialQue
                 onClick={() => setMessages([messages[0]])}
                 className="p-1.5 text-gray-400 hover:text-white rounded"
                 title="Clear Chat"
+                aria-label="Clear chat"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -132,6 +133,7 @@ export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ initialQue
                 onClick={() => setIsOpen(false)}
                 className="p-1.5 text-gray-400 hover:text-white rounded"
                 title="Minimize Chat"
+                aria-label="Minimize chat"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -251,6 +253,7 @@ export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ initialQue
             <button
               type="submit"
               disabled={!inputText.trim() || isTyping}
+              aria-label="Send message"
               className="p-2.5 rounded-xl bg-gold text-black hover:bg-gold-light disabled:opacity-40 transition-colors"
             >
               <Send className="w-4 h-4" />
