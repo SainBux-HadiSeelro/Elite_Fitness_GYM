@@ -15,6 +15,20 @@ export interface OrchestrationResult {
   toolPayload?: any;
 }
 
+const KG_PER_LB = 0.45359237;
+
+/**
+ * Extract a body weight from a query and normalise it to kilograms
+ */
+export function parseWeightKg(query: string, fallbackKg = 75): number {
+  const match = query.toLowerCase().match(/(\d{2,3}(?:\.\d+)?)\s*(kgs?|kilos?|lbs?|pounds?)\b/);
+  if (!match) return fallbackKg;
+
+  const value = parseFloat(match[1]);
+  const isPounds = match[2].startsWith('lb') || match[2].startsWith('pound');
+  return isPounds ? Math.round(value * KG_PER_LB) : value;
+}
+
 /**
  * Autonomous Multi-Agent Orchestrator
  */
@@ -118,8 +132,7 @@ export async function executeAgentOrchestrator(
     });
 
     // Detect weight if provided, else default to 75kg
-    const weightMatch = q.match(/(\d{2,3})\s*(kg|kilos|lbs)/);
-    const weightKg = weightMatch ? parseInt(weightMatch[1]) : 75;
+    const weightKg = parseWeightKg(q);
     const tdee = Math.round(weightKg * 33);
     const goal = q.includes('fat loss') || q.includes('cut') ? 'fat_loss' : 'muscle_gain';
 
