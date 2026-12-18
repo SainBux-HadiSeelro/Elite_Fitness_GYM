@@ -86,7 +86,7 @@ export async function executeAgentOrchestrator(
       timestamp: now()
     });
 
-    const isFullBody = q.includes('3 day') || q.includes('beginner');
+    const isFullBody = /\b(3|three)[\s-]*days?\b/.test(q) || q.includes('beginner');
     const days = isFullBody ? 3 : 4;
     const protocol = generateWorkoutProtocolTool({
       goal: q.includes('strength') ? 'strength' : 'muscle_gain',
