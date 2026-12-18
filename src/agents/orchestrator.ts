@@ -176,9 +176,8 @@ export async function executeAgentOrchestrator(
     });
 
     const heightMatch = q.match(/(\d{3})\s*cm/);
-    const weightMatch = q.match(/(\d{2,3})\s*kg/);
     const heightCm = heightMatch ? parseInt(heightMatch[1]) : 175;
-    const weightKg = weightMatch ? parseInt(weightMatch[1]) : 75;
+    const weightKg = parseWeightKg(q);
 
     const bio = calculateBiometricsTool({
       heightCm,
