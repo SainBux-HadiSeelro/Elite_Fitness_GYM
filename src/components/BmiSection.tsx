@@ -10,6 +10,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
   const [height, setHeight] = useState('175');
   const [weight, setWeight] = useState('74');
   const [age, setAge] = useState('26');
+  const [gender, setGender] = useState<'male' | 'female' | 'other'>('male');
   const [goal, setGoal] = useState<'fat_loss' | 'muscle_gain' | 'strength' | 'longevity'>('muscle_gain');
   const [activity, setActivity] = useState<'sedentary' | 'moderate' | 'high' | 'athlete'>('high');
   const [result, setResult] = useState<any>(null);
@@ -26,7 +27,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
       heightCm: h,
       weightKg: w,
       age: a,
-      gender: 'male',
+      gender,
       goal,
       activityLevel: activity
     });
@@ -80,7 +81,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
               </h3>
 
               <form onSubmit={handleCalculate} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="text-xs font-semibold text-gray-400 block mb-1.5">Height (cm)</label>
                     <input
@@ -110,6 +111,19 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
                       required
                     />
+                  </div>
+                  <div>
+                    <label htmlFor="bmi-gender" className="text-xs font-semibold text-gray-400 block mb-1.5">Gender</label>
+                    <select
+                      id="bmi-gender"
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value as 'male' | 'female' | 'other')}
+                      className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
+                    >
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
                   </div>
                 </div>
 
