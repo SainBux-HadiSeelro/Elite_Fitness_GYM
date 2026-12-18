@@ -11,8 +11,10 @@ export function calculateBiometricsTool(profile: BiometricProfile) {
   let bmr = (10 * profile.weightKg) + (6.25 * profile.heightCm) - (5 * profile.age);
   if (profile.gender === 'male') {
     bmr += 5;
-  } else {
+  } else if (profile.gender === 'female') {
     bmr -= 161;
+  } else {
+    bmr -= 78; // Midpoint of the male and female constants
   }
   bmr = Math.round(bmr);
 
