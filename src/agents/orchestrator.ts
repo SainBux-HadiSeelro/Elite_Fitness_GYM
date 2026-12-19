@@ -30,6 +30,16 @@ export function parseWeightKg(query: string, fallbackKg = 75): number {
 }
 
 /**
+ * Extract an age such as "32 years old", "32yo" or "age: 32" from a query
+ */
+export function parseAge(query: string, fallback = 26): number {
+  const match = query
+    .toLowerCase()
+    .match(/\b(\d{2})[\s-]*(?:(?:years?|yrs?)[\s-]*old|yo|y\/o)\b|\baged?\s*:?\s*(\d{2})\b/);
+  return match ? parseInt(match[1] ?? match[2], 10) : fallback;
+}
+
+/**
  * Autonomous Multi-Agent Orchestrator
  */
 export async function executeAgentOrchestrator(
@@ -179,11 +189,12 @@ export async function executeAgentOrchestrator(
     const heightMatch = q.match(/(\d{3})\s*cm/);
     const heightCm = heightMatch ? parseInt(heightMatch[1]) : 175;
     const weightKg = parseWeightKg(q);
+    const age = parseAge(q);
 
     const bio = calculateBiometricsTool({
       heightCm,
       weightKg,
-      age: 26,
+      age,
       gender: 'male',
       goal: 'muscle_gain',
       activityLevel: 'high'
@@ -198,7 +209,7 @@ export async function executeAgentOrchestrator(
       toolCall: {
         id: `call_${Date.now()}`,
         toolName: 'calculate_biometrics',
-        input: { heightCm, weightKg },
+        input: { heightCm, weightKg, age },
         output: { bmi: bio.bmi, category: bio.category, bmr: bio.bmr, tdee: bio.tdee },
         durationMs: 45,
         timestamp: now()
