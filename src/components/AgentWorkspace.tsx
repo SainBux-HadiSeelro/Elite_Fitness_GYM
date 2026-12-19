@@ -38,6 +38,8 @@ export const AgentWorkspace: React.FC = () => {
     const textToRun = promptText || query;
     if (!textToRun.trim() || isExecuting) return;
 
+    const agentToRun = targetAgent ?? selectedAgent;
+
     setIsExecuting(true);
     setQuery(textToRun);
     if (targetAgent) setSelectedAgent(targetAgent);
@@ -46,7 +48,7 @@ export const AgentWorkspace: React.FC = () => {
       // Simulate realistic execution timing
       const result = await executeAgentOrchestrator(
         textToRun,
-        targetAgent === 'orchestrator' ? undefined : targetAgent
+        agentToRun === 'orchestrator' ? undefined : agentToRun
       );
       setLastResult(result);
     } catch (err) {
