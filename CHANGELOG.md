@@ -2,6 +2,17 @@
 
 All notable changes to Elite Fitness GYM are documented here.
 
+## [Unreleased]
+
+### Added
+- BioScan AI reads age, gender and feet/inches heights from queries
+
+### Fixed
+- Workout plans honour fat loss goals
+- The agent workspace sends typed queries to the selected agent
+- Repeating the same booking or pricing action reopens the chat
+- The BMI calculator rejects a zero or negative age
+
 ## [2.0.0]
 - Agentic AI assistant with orchestrator and agent registry
 
