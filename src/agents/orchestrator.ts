@@ -1,4 +1,4 @@
-import { AgentMessage, AgentRole, ExecutionTrace } from '../types';
+import { AgentMessage, AgentRole, BiometricProfile, ExecutionTrace } from '../types';
 import { AGENT_REGISTRY } from './agentRegistry';
 import {
   calculateBiometricsTool,
@@ -37,6 +37,16 @@ export function parseAge(query: string, fallback = 26): number {
     .toLowerCase()
     .match(/\b(\d{2})[\s-]*(?:(?:years?|yrs?)[\s-]*old|yo|y\/o)\b|\baged?\s*:?\s*(\d{2})\b/);
   return match ? parseInt(match[1] ?? match[2], 10) : fallback;
+}
+
+/**
+ * Extract gender from a query, falling back to the neutral BMR constant
+ */
+export function parseGender(query: string): BiometricProfile['gender'] {
+  const q = query.toLowerCase();
+  if (/\b(female|woman)\b/.test(q)) return 'female';
+  if (/\b(male|man)\b/.test(q)) return 'male';
+  return 'other';
 }
 
 /**
@@ -190,12 +200,13 @@ export async function executeAgentOrchestrator(
     const heightCm = heightMatch ? parseInt(heightMatch[1]) : 175;
     const weightKg = parseWeightKg(q);
     const age = parseAge(q);
+    const gender = parseGender(q);
 
     const bio = calculateBiometricsTool({
       heightCm,
       weightKg,
       age,
-      gender: 'male',
+      gender,
       goal: 'muscle_gain',
       activityLevel: 'high'
     });
@@ -209,7 +220,7 @@ export async function executeAgentOrchestrator(
       toolCall: {
         id: `call_${Date.now()}`,
         toolName: 'calculate_biometrics',
-        input: { heightCm, weightKg, age },
+        input: { heightCm, weightKg, age, gender },
         output: { bmi: bio.bmi, category: bio.category, bmr: bio.bmr, tdee: bio.tdee },
         durationMs: 45,
         timestamp: now()
