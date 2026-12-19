@@ -16,6 +16,7 @@ export interface OrchestrationResult {
 }
 
 const KG_PER_LB = 0.45359237;
+const CM_PER_INCH = 2.54;
 
 /**
  * Extract a body weight from a query and normalise it to kilograms
@@ -27,6 +28,24 @@ export function parseWeightKg(query: string, fallbackKg = 75): number {
   const value = parseFloat(match[1]);
   const isPounds = match[2].startsWith('lb') || match[2].startsWith('pound');
   return isPounds ? Math.round(value * KG_PER_LB) : value;
+}
+
+/**
+ * Extract a height in centimetres or feet and inches, normalised to centimetres
+ */
+export function parseHeightCm(query: string, fallbackCm = 175): number {
+  const q = query.toLowerCase();
+  const metric = q.match(/(\d{3})\s*cm/);
+  if (metric) return parseInt(metric[1], 10);
+
+  // The lookaheads stop a following weight ("6ft 80kg") being read as inches
+  const imperial = q.match(
+    /\b([4-7])\s*(?:'|’|ft\b|feet\b|foot\b|ft(?=\d))\s*(?:(1[01]|\d)(?![\d.])(?!\s*(?:kg|kilo|lb|pound)))?/
+  );
+  if (!imperial) return fallbackCm;
+
+  const inches = parseInt(imperial[1], 10) * 12 + parseInt(imperial[2] ?? '0', 10);
+  return Math.round(inches * CM_PER_INCH);
 }
 
 /**
@@ -196,8 +215,7 @@ export async function executeAgentOrchestrator(
       timestamp: now()
     });
 
-    const heightMatch = q.match(/(\d{3})\s*cm/);
-    const heightCm = heightMatch ? parseInt(heightMatch[1]) : 175;
+    const heightCm = parseHeightCm(q);
     const weightKg = parseWeightKg(q);
     const age = parseAge(q);
     const gender = parseGender(q);
