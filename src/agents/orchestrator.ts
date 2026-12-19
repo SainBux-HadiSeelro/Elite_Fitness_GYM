@@ -69,6 +69,15 @@ export function parseGender(query: string): BiometricProfile['gender'] {
 }
 
 /**
+ * Detect the training goal, shared by the workout and nutrition agents
+ */
+export function parseGoal(query: string): 'fat_loss' | 'strength' | 'muscle_gain' {
+  const q = query.toLowerCase();
+  if (/\b(fat|weight)[\s_-]loss\b|\bcut(ting)?\b|\blose\s+(fat|weight)\b/.test(q)) return 'fat_loss';
+  return q.includes('strength') ? 'strength' : 'muscle_gain';
+}
+
+/**
  * Autonomous Multi-Agent Orchestrator
  */
 export async function executeAgentOrchestrator(
@@ -128,7 +137,7 @@ export async function executeAgentOrchestrator(
     const isFullBody = /\b(3|three)[\s-]*days?\b/.test(q) || q.includes('beginner');
     const days = isFullBody ? 3 : 4;
     const protocol = generateWorkoutProtocolTool({
-      goal: q.includes('strength') ? 'strength' : 'muscle_gain',
+      goal: parseGoal(q),
       daysPerWeek: days,
       experienceLevel: 'Intermediate',
       focus: 'Periodized Hypertrophy'
@@ -173,8 +182,7 @@ export async function executeAgentOrchestrator(
     // Detect weight if provided, else default to 75kg
     const weightKg = parseWeightKg(q);
     const tdee = Math.round(weightKg * 33);
-    const wantsFatLoss = /\b(fat|weight)[\s-]loss\b|\bcut(ting)?\b|\blose\s+(fat|weight)\b/.test(q);
-    const goal = wantsFatLoss ? 'fat_loss' : q.includes('strength') ? 'strength' : 'muscle_gain';
+    const goal = parseGoal(q);
 
     const plan = formulateNutritionPlanTool({ weightKg, tdee, goal });
     toolPayload = plan;
