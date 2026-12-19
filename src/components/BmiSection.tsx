@@ -21,7 +21,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
     const w = parseFloat(weight);
     const a = parseInt(age);
 
-    if (isNaN(h) || isNaN(w) || isNaN(a) || h <= 0 || w <= 0) return;
+    if (isNaN(h) || isNaN(w) || isNaN(a) || h <= 0 || w <= 0 || a <= 0) return;
 
     const bio = calculateBiometricsTool({
       heightCm: h,

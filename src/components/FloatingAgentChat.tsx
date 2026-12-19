@@ -15,11 +15,15 @@ import { AGENT_REGISTRY } from '../agents/agentRegistry';
 import { executeAgentOrchestrator } from '../agents/orchestrator';
 import { AgentMessage, AgentRole } from '../types';
 
-interface FloatingAgentChatProps {
-  initialQuery?: string;
+export interface ChatRequest {
+  query: string;
 }
 
-export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ initialQuery }) => {
+interface FloatingAgentChatProps {
+  request?: ChatRequest;
+}
+
+export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ request }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedAgent, setSelectedAgent] = useState<AgentRole>('concierge');
   const [messages, setMessages] = useState<AgentMessage[]>([
@@ -42,11 +46,11 @@ export const FloatingAgentChat: React.FC<FloatingAgentChatProps> = ({ initialQue
   }, [messages, isTyping]);
 
   useEffect(() => {
-    if (initialQuery) {
+    if (request) {
       setIsOpen(true);
-      handleSendMessage(initialQuery);
+      handleSendMessage(request.query);
     }
-  }, [initialQuery]);
+  }, [request]);
 
   const handleSendMessage = async (textToSend?: string) => {
     const text = textToSend || inputText;

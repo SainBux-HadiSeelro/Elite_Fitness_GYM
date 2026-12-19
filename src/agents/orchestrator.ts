@@ -1,4 +1,4 @@
-import { AgentMessage, AgentRole, ExecutionTrace } from '../types';
+import { AgentMessage, AgentRole, BiometricProfile, ExecutionTrace } from '../types';
 import { AGENT_REGISTRY } from './agentRegistry';
 import {
   calculateBiometricsTool,
@@ -16,6 +16,7 @@ export interface OrchestrationResult {
 }
 
 const KG_PER_LB = 0.45359237;
+const CM_PER_INCH = 2.54;
 
 /**
  * Extract a body weight from a query and normalise it to kilograms
@@ -27,6 +28,53 @@ export function parseWeightKg(query: string, fallbackKg = 75): number {
   const value = parseFloat(match[1]);
   const isPounds = match[2].startsWith('lb') || match[2].startsWith('pound');
   return isPounds ? Math.round(value * KG_PER_LB) : value;
+}
+
+/**
+ * Extract a height in centimetres or feet and inches, normalised to centimetres
+ */
+export function parseHeightCm(query: string, fallbackCm = 175): number {
+  const q = query.toLowerCase();
+  const metric = q.match(/(\d{3})\s*cm/);
+  if (metric) return parseInt(metric[1], 10);
+
+  // The lookaheads stop a following weight ("6ft 80kg") being read as inches
+  const imperial = q.match(
+    /\b([4-7])\s*(?:'|’|ft\b|feet\b|foot\b|ft(?=\d))\s*(?:(1[01]|\d)(?![\d.])(?!\s*(?:kg|kilo|lb|pound)))?/
+  );
+  if (!imperial) return fallbackCm;
+
+  const inches = parseInt(imperial[1], 10) * 12 + parseInt(imperial[2] ?? '0', 10);
+  return Math.round(inches * CM_PER_INCH);
+}
+
+/**
+ * Extract an age such as "32 years old", "32yo" or "age: 32" from a query
+ */
+export function parseAge(query: string, fallback = 26): number {
+  const match = query
+    .toLowerCase()
+    .match(/\b(\d{2})[\s-]*(?:(?:years?|yrs?)[\s-]*old|yo|y\/o)\b|\baged?\s*:?\s*(\d{2})\b/);
+  return match ? parseInt(match[1] ?? match[2], 10) : fallback;
+}
+
+/**
+ * Extract gender from a query, falling back to the neutral BMR constant
+ */
+export function parseGender(query: string): BiometricProfile['gender'] {
+  const q = query.toLowerCase();
+  if (/\b(female|woman)\b/.test(q)) return 'female';
+  if (/\b(male|man)\b/.test(q)) return 'male';
+  return 'other';
+}
+
+/**
+ * Detect the training goal, shared by the workout and nutrition agents
+ */
+export function parseGoal(query: string): 'fat_loss' | 'strength' | 'muscle_gain' {
+  const q = query.toLowerCase();
+  if (/\b(fat|weight)[\s_-]loss\b|\bcut(ting)?\b|\blose\s+(fat|weight)\b/.test(q)) return 'fat_loss';
+  return q.includes('strength') ? 'strength' : 'muscle_gain';
 }
 
 /**
@@ -89,7 +137,7 @@ export async function executeAgentOrchestrator(
     const isFullBody = /\b(3|three)[\s-]*days?\b/.test(q) || q.includes('beginner');
     const days = isFullBody ? 3 : 4;
     const protocol = generateWorkoutProtocolTool({
-      goal: q.includes('strength') ? 'strength' : 'muscle_gain',
+      goal: parseGoal(q),
       daysPerWeek: days,
       experienceLevel: 'Intermediate',
       focus: 'Periodized Hypertrophy'
@@ -134,8 +182,7 @@ export async function executeAgentOrchestrator(
     // Detect weight if provided, else default to 75kg
     const weightKg = parseWeightKg(q);
     const tdee = Math.round(weightKg * 33);
-    const wantsFatLoss = /\b(fat|weight)[\s-]loss\b|\bcut(ting)?\b|\blose\s+(fat|weight)\b/.test(q);
-    const goal = wantsFatLoss ? 'fat_loss' : q.includes('strength') ? 'strength' : 'muscle_gain';
+    const goal = parseGoal(q);
 
     const plan = formulateNutritionPlanTool({ weightKg, tdee, goal });
     toolPayload = plan;
@@ -176,15 +223,16 @@ export async function executeAgentOrchestrator(
       timestamp: now()
     });
 
-    const heightMatch = q.match(/(\d{3})\s*cm/);
-    const heightCm = heightMatch ? parseInt(heightMatch[1]) : 175;
+    const heightCm = parseHeightCm(q);
     const weightKg = parseWeightKg(q);
+    const age = parseAge(q);
+    const gender = parseGender(q);
 
     const bio = calculateBiometricsTool({
       heightCm,
       weightKg,
-      age: 26,
-      gender: 'male',
+      age,
+      gender,
       goal: 'muscle_gain',
       activityLevel: 'high'
     });
@@ -198,7 +246,7 @@ export async function executeAgentOrchestrator(
       toolCall: {
         id: `call_${Date.now()}`,
         toolName: 'calculate_biometrics',
-        input: { heightCm, weightKg },
+        input: { heightCm, weightKg, age, gender },
         output: { bmi: bio.bmi, category: bio.category, bmr: bio.bmr, tdee: bio.tdee },
         durationMs: 45,
         timestamp: now()

@@ -7,11 +7,14 @@ import { ScheduleSection } from './components/ScheduleSection';
 import { PricingSection } from './components/PricingSection';
 import { BmiSection } from './components/BmiSection';
 import { TrainersSection } from './components/TrainersSection';
-import { FloatingAgentChat } from './components/FloatingAgentChat';
+import { FloatingAgentChat, ChatRequest } from './components/FloatingAgentChat';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
-  const [chatInitialQuery, setChatInitialQuery] = useState<string | undefined>(undefined);
+  const [chatRequest, setChatRequest] = useState<ChatRequest | undefined>(undefined);
+
+  // A new object each time, so repeating the same query still reaches the chat
+  const askInChat = (query: string) => setChatRequest({ query });
 
   const scrollToAgentConsole = () => {
     const el = document.getElementById('agent-workspace');
@@ -21,15 +24,15 @@ export const App: React.FC = () => {
   };
 
   const handleBookClass = (className: string) => {
-    setChatInitialQuery(`I want to reserve a spot for the "${className}" class.`);
+    askInChat(`I want to reserve a spot for the "${className}" class.`);
   };
 
   const handleSelectTier = (tierName: string) => {
-    setChatInitialQuery(`I am interested in joining the ${tierName}. What are the next steps to get started?`);
+    askInChat(`I am interested in joining the ${tierName}. What are the next steps to get started?`);
   };
 
   const handleAskAgentRoutine = (query: string) => {
-    setChatInitialQuery(query);
+    askInChat(query);
   };
 
   return (
@@ -52,7 +55,7 @@ export const App: React.FC = () => {
       <Footer />
 
       {/* 24/7 Floating Multi-Agent Concierge Chat */}
-      <FloatingAgentChat initialQuery={chatInitialQuery} />
+      <FloatingAgentChat request={chatRequest} />
     </div>
   );
 };
