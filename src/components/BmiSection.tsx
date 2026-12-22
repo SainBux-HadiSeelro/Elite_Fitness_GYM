@@ -83,8 +83,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
               <form onSubmit={handleCalculate} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Height (cm)</label>
+                    <label htmlFor="bmi-height" className="text-xs font-semibold text-gray-400 block mb-1.5">Height (cm)</label>
                     <input
+                      id="bmi-height"
                       type="number"
                       value={height}
                       onChange={(e) => setHeight(e.target.value)}
@@ -93,8 +94,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Weight (kg)</label>
+                    <label htmlFor="bmi-weight" className="text-xs font-semibold text-gray-400 block mb-1.5">Weight (kg)</label>
                     <input
+                      id="bmi-weight"
                       type="number"
                       value={weight}
                       onChange={(e) => setWeight(e.target.value)}
@@ -103,8 +105,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Age</label>
+                    <label htmlFor="bmi-age" className="text-xs font-semibold text-gray-400 block mb-1.5">Age</label>
                     <input
+                      id="bmi-age"
                       type="number"
                       value={age}
                       onChange={(e) => setAge(e.target.value)}
@@ -129,8 +132,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Primary Target Goal</label>
+                    <label htmlFor="bmi-goal" className="text-xs font-semibold text-gray-400 block mb-1.5">Primary Target Goal</label>
                     <select
+                      id="bmi-goal"
                       value={goal}
                       onChange={(e) => setGoal(e.target.value as any)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
@@ -142,8 +146,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Activity Multiplier</label>
+                    <label htmlFor="bmi-activity" className="text-xs font-semibold text-gray-400 block mb-1.5">Activity Multiplier</label>
                     <select
+                      id="bmi-activity"
                       value={activity}
                       onChange={(e) => setActivity(e.target.value as any)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
