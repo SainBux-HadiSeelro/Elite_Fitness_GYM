@@ -2,6 +2,14 @@ import React, { useState } from 'react';
 import { Activity, Calculator, Sparkles, ArrowRight, HeartPulse, ShieldAlert, CheckCircle } from 'lucide-react';
 import { calculateBiometricsTool } from '../tools/agentTools';
 
+// Matches the colours of the BMI range cards beside the calculator
+const categoryColor = (bmi: number) => {
+  if (bmi < 18.5) return 'text-blue-400';
+  if (bmi < 25) return 'text-emerald-400';
+  if (bmi < 30) return 'text-amber-400';
+  return 'text-red-400';
+};
+
 interface BmiSectionProps {
   onAskAgentRoutine: (query: string) => void;
 }
@@ -177,7 +185,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     <div className="p-3 rounded-xl bg-dark-elevated border border-gold/40">
                       <span className="text-[10px] uppercase font-bold text-gray-400 block">BMI Score</span>
                       <span className="text-2xl font-black text-gold font-heading">{result.bmi}</span>
-                      <span className="text-[10px] text-emerald-400 block font-semibold">{result.category}</span>
+                      <span className={`text-[10px] block font-semibold ${categoryColor(result.bmi)}`}>{result.category}</span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-dark-elevated border border-dark-border">
