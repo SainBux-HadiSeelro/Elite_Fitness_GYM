@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { Activity, Calculator, Sparkles, ArrowRight, HeartPulse, ShieldAlert, CheckCircle } from 'lucide-react';
 import { calculateBiometricsTool } from '../tools/agentTools';
 
+type Goal = 'fat_loss' | 'muscle_gain' | 'strength' | 'longevity';
+type ActivityLevel = 'sedentary' | 'moderate' | 'high' | 'athlete';
+
 // Matches the colours of the BMI range cards beside the calculator
 const categoryColor = (bmi: number) => {
   if (bmi < 18.5) return 'text-blue-400';
@@ -19,8 +22,8 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
   const [weight, setWeight] = useState('74');
   const [age, setAge] = useState('26');
   const [gender, setGender] = useState<'male' | 'female' | 'other'>('male');
-  const [goal, setGoal] = useState<'fat_loss' | 'muscle_gain' | 'strength' | 'longevity'>('muscle_gain');
-  const [activity, setActivity] = useState<'sedentary' | 'moderate' | 'high' | 'athlete'>('high');
+  const [goal, setGoal] = useState<Goal>('muscle_gain');
+  const [activity, setActivity] = useState<ActivityLevel>('high');
   const [result, setResult] = useState<any>(null);
 
   const handleCalculate = (e: React.FormEvent) => {
@@ -144,7 +147,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     <select
                       id="bmi-goal"
                       value={goal}
-                      onChange={(e) => setGoal(e.target.value as any)}
+                      onChange={(e) => setGoal(e.target.value as Goal)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
                     >
                       <option value="muscle_gain">Hypertrophy & Muscle Gain</option>
@@ -158,7 +161,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     <select
                       id="bmi-activity"
                       value={activity}
-                      onChange={(e) => setActivity(e.target.value as any)}
+                      onChange={(e) => setActivity(e.target.value as ActivityLevel)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
                     >
                       <option value="sedentary">Sedentary (Desk Job)</option>
