@@ -4,6 +4,7 @@ import { calculateBiometricsTool } from '../tools/agentTools';
 
 type Goal = 'fat_loss' | 'muscle_gain' | 'strength' | 'longevity';
 type ActivityLevel = 'sedentary' | 'moderate' | 'high' | 'athlete';
+type BiometricsResult = ReturnType<typeof calculateBiometricsTool>;
 
 // Matches the colours of the BMI range cards beside the calculator
 const categoryColor = (bmi: number) => {
@@ -24,7 +25,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
   const [gender, setGender] = useState<'male' | 'female' | 'other'>('male');
   const [goal, setGoal] = useState<Goal>('muscle_gain');
   const [activity, setActivity] = useState<ActivityLevel>('high');
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<BiometricsResult | null>(null);
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();
