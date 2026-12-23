@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
             New York's premier 25,000 sq ft luxury athletic sanctuary powered by an autonomous Multi-Agent AI system. Delivering real-time training periodization and 24/7 concierge intelligence.
           </p>
           <div className="flex items-center gap-3 text-gray-400">
-            <a href="https://github.com/SainBux-HadiSeelro/Elite_Fitness_GYM" target="_blank" rel="noopener" className="p-2 rounded-lg bg-dark-elevated border border-dark-border hover:text-gold hover:border-gold transition-colors" aria-label="GitHub">
+            <a href="https://github.com/SainBux-HadiSeelro/Elite_Fitness_GYM" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-dark-elevated border border-dark-border hover:text-gold hover:border-gold transition-colors" aria-label="GitHub">
               <Github className="w-4 h-4" />
             </a>
             <a href="#" className="p-2 rounded-lg bg-dark-elevated border border-dark-border hover:text-gold hover:border-gold transition-colors" aria-label="LinkedIn">
@@ -68,7 +68,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto pt-8 border-t border-dark-border flex flex-wrap items-center justify-between text-xs text-gray-500 gap-4">
         <p>&copy; 2026 ELITE FITNESS &bull; Multi-Agent System Engineered by Sain Bux Hadi Seelro.</p>
         <div className="flex items-center gap-4 text-xs">
-          <a href="https://github.com/SainBux-HadiSeelro/Elite_Fitness_GYM" className="hover:text-gold transition-colors">GitHub Repository</a>
+          <a href="https://github.com/SainBux-HadiSeelro/Elite_Fitness_GYM" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">GitHub Repository</a>
           <span>&bull;</span>
           <a href="#specs" className="hover:text-gold transition-colors">Technical Specs</a>
           <span>&bull;</span>
