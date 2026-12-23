@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto pt-8 border-t border-dark-border flex flex-wrap items-center justify-between text-xs text-gray-500 gap-4">
-        <p>&copy; 2026 ELITE FITNESS &bull; Multi-Agent System Engineered by Sain Bux Hadi Seelro.</p>
+        <p>&copy; {new Date().getFullYear()} ELITE FITNESS &bull; Multi-Agent System Engineered by Sain Bux Hadi Seelro.</p>
         <div className="flex items-center gap-4 text-xs">
           <a href="https://github.com/SainBux-HadiSeelro/Elite_Fitness_GYM" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">GitHub Repository</a>
           <span>&bull;</span>
