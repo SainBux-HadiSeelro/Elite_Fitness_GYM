@@ -12,6 +12,10 @@ All notable changes to Elite Fitness GYM are documented here.
 - The agent workspace sends typed queries to the selected agent
 - Repeating the same booking or pricing action reopens the chat
 - The BMI calculator rejects a zero or negative age
+- BMI calculator labels are linked to their inputs for screen readers
+- The BMI category is coloured to match its range
+- Footer GitHub links open in a new tab without sending a referrer
+- The footer copyright shows the current year
 
 ## [2.0.0]
 - Agentic AI assistant with orchestrator and agent registry

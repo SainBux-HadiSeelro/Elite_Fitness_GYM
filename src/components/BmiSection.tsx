@@ -2,6 +2,18 @@ import React, { useState } from 'react';
 import { Activity, Calculator, Sparkles, ArrowRight, HeartPulse, ShieldAlert, CheckCircle } from 'lucide-react';
 import { calculateBiometricsTool } from '../tools/agentTools';
 
+type Goal = 'fat_loss' | 'muscle_gain' | 'strength' | 'longevity';
+type ActivityLevel = 'sedentary' | 'moderate' | 'high' | 'athlete';
+type BiometricsResult = ReturnType<typeof calculateBiometricsTool>;
+
+// Matches the colours of the BMI range cards beside the calculator
+const categoryColor = (bmi: number) => {
+  if (bmi < 18.5) return 'text-blue-400';
+  if (bmi < 25) return 'text-emerald-400';
+  if (bmi < 30) return 'text-amber-400';
+  return 'text-red-400';
+};
+
 interface BmiSectionProps {
   onAskAgentRoutine: (query: string) => void;
 }
@@ -11,9 +23,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
   const [weight, setWeight] = useState('74');
   const [age, setAge] = useState('26');
   const [gender, setGender] = useState<'male' | 'female' | 'other'>('male');
-  const [goal, setGoal] = useState<'fat_loss' | 'muscle_gain' | 'strength' | 'longevity'>('muscle_gain');
-  const [activity, setActivity] = useState<'sedentary' | 'moderate' | 'high' | 'athlete'>('high');
-  const [result, setResult] = useState<any>(null);
+  const [goal, setGoal] = useState<Goal>('muscle_gain');
+  const [activity, setActivity] = useState<ActivityLevel>('high');
+  const [result, setResult] = useState<BiometricsResult | null>(null);
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,8 +95,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
               <form onSubmit={handleCalculate} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Height (cm)</label>
+                    <label htmlFor="bmi-height" className="text-xs font-semibold text-gray-400 block mb-1.5">Height (cm)</label>
                     <input
+                      id="bmi-height"
                       type="number"
                       value={height}
                       onChange={(e) => setHeight(e.target.value)}
@@ -93,8 +106,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Weight (kg)</label>
+                    <label htmlFor="bmi-weight" className="text-xs font-semibold text-gray-400 block mb-1.5">Weight (kg)</label>
                     <input
+                      id="bmi-weight"
                       type="number"
                       value={weight}
                       onChange={(e) => setWeight(e.target.value)}
@@ -103,8 +117,9 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Age</label>
+                    <label htmlFor="bmi-age" className="text-xs font-semibold text-gray-400 block mb-1.5">Age</label>
                     <input
+                      id="bmi-age"
                       type="number"
                       value={age}
                       onChange={(e) => setAge(e.target.value)}
@@ -129,10 +144,11 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Primary Target Goal</label>
+                    <label htmlFor="bmi-goal" className="text-xs font-semibold text-gray-400 block mb-1.5">Primary Target Goal</label>
                     <select
+                      id="bmi-goal"
                       value={goal}
-                      onChange={(e) => setGoal(e.target.value as any)}
+                      onChange={(e) => setGoal(e.target.value as Goal)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
                     >
                       <option value="muscle_gain">Hypertrophy & Muscle Gain</option>
@@ -142,10 +158,11 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     </select>
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-400 block mb-1.5">Activity Multiplier</label>
+                    <label htmlFor="bmi-activity" className="text-xs font-semibold text-gray-400 block mb-1.5">Activity Multiplier</label>
                     <select
+                      id="bmi-activity"
                       value={activity}
-                      onChange={(e) => setActivity(e.target.value as any)}
+                      onChange={(e) => setActivity(e.target.value as ActivityLevel)}
                       className="w-full bg-dark-elevated border border-dark-border rounded-xl px-4 py-2.5 text-sm text-white focus:border-gold"
                     >
                       <option value="sedentary">Sedentary (Desk Job)</option>
@@ -172,7 +189,7 @@ export const BmiSection: React.FC<BmiSectionProps> = ({ onAskAgentRoutine }) => 
                     <div className="p-3 rounded-xl bg-dark-elevated border border-gold/40">
                       <span className="text-[10px] uppercase font-bold text-gray-400 block">BMI Score</span>
                       <span className="text-2xl font-black text-gold font-heading">{result.bmi}</span>
-                      <span className="text-[10px] text-emerald-400 block font-semibold">{result.category}</span>
+                      <span className={`text-[10px] block font-semibold ${categoryColor(result.bmi)}`}>{result.category}</span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-dark-elevated border border-dark-border">
