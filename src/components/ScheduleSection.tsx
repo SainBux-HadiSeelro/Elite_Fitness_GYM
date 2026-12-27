@@ -141,6 +141,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ onBookClass })
             <button
               key={day.id}
               onClick={() => setActiveDay(day.id)}
+              aria-pressed={activeDay === day.id}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
                 activeDay === day.id
                   ? 'bg-gold text-black shadow-gold-sm'

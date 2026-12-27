@@ -84,6 +84,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
           <div className="inline-flex items-center gap-4 p-1.5 rounded-full bg-dark-card border border-dark-border">
             <button
               onClick={() => setIsAnnual(false)}
+              aria-pressed={!isAnnual}
               className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                 !isAnnual ? 'bg-gold text-black shadow-gold-sm' : 'text-gray-400 hover:text-white'
               }`}
@@ -92,6 +93,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onSelectTier }) 
             </button>
             <button
               onClick={() => setIsAnnual(true)}
+              aria-pressed={isAnnual}
               className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
                 isAnnual ? 'bg-gold text-black shadow-gold-sm' : 'text-gray-400 hover:text-white'
               }`}
