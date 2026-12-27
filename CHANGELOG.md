@@ -16,6 +16,9 @@ All notable changes to Elite Fitness GYM are documented here.
 - The BMI category is coloured to match its range
 - Footer GitHub links open in a new tab without sending a referrer
 - The footer copyright shows the current year
+- Schedule day filters and the billing toggle announce the selected option to screen readers
+- The mobile menu closes with the Escape key
+- Coach photos load only when they are about to scroll into view
 
 ## [2.0.0]
 - Agentic AI assistant with orchestrator and agent registry
